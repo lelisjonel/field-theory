@@ -15,6 +15,10 @@ export interface BallApi {
   setPointer(x: number, y: number): void;
   drag(dx: number, dy: number): void;
   setTheme(theme: string): void;
+  /** True when the screen point is over the visible ball. */
+  hit(clientX: number, clientY: number): boolean;
+  /** Switch to the next sport (click / tap). */
+  next(): void;
 }
 
 const LOOK: Record<SportId, { roughness: number; bumpScale: number }> = {
@@ -125,16 +129,29 @@ export async function createBall(
       .to(state, { spin: 0, duration: 1.3, ease: 'power3.out' }, '<');
   }
 
+  const order = sports.map((s) => s.id);
+  const next = () => setSport(order[(order.indexOf(current) + 1) % order.length]);
+
   function cycle(on: boolean) {
     cycler?.kill();
     cycler = null;
     if (!on || reduced) return;
-    const order = sports.map((s) => s.id);
-    const next = () => {
-      setSport(order[(order.indexOf(current) + 1) % order.length]);
-      cycler = gsap.delayedCall(2.4, next);
+    const step = () => {
+      next();
+      cycler = gsap.delayedCall(2.4, step);
     };
-    cycler = gsap.delayedCall(1.2, next);
+    cycler = gsap.delayedCall(1.2, step);
+  }
+
+  function hit(clientX: number, clientY: number) {
+    const radius = view.base * state.scale * state.pulse;
+    if (radius < 0.05) return false;
+    const rect = canvas.getBoundingClientRect();
+    // Ball sits on the z = 0 plane, so world units map linearly to pixels there
+    const px = rect.height / view.h;
+    const cx = rect.left + rect.width / 2 + group.position.x * px;
+    const cy = rect.top + rect.height / 2 - group.position.y * px;
+    return Math.hypot(clientX - cx, clientY - cy) <= radius * px;
   }
 
   function setTheme(theme: string) {
@@ -194,5 +211,12 @@ export async function createBall(
       dragVel.x += dy * 0.12;
     },
     setTheme,
+    hit,
+    next() {
+      // A click restarts the auto-cycle timer so it doesn't double-switch
+      const cycling = !!cycler;
+      next();
+      if (cycling) cycle(true);
+    },
   };
 }

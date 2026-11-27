@@ -9,6 +9,14 @@ export const site = {
   address: ['Placeholder Avenue 26', 'Your City'],
 };
 
+// Footer credits: this site is a portfolio concept
+export const author = {
+  name: 'Jonel Lelis',
+  url: 'https://jonel.dev',
+  source: 'https://github.com/lelisjonel/field-theory',
+  stack: 'Astro · GSAP · Three.js · Lenis',
+};
+
 export const sports: {
   id: SportId;
   index: string;

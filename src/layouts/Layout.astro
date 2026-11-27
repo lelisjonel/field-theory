@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { site, sports } from '../data/sports';
+import { author, site, sports } from '../data/sports';
 
 interface Props {
   title?: string;
@@ -94,7 +94,10 @@ const links = [
               <div class="footer_grid">
                 <div class="footer_brand">
                   <p class="footer_logo heading-display">Field/Theory</p>
-                  <p class="text-color-muted">{site.description}</p>
+                  <p class="text-color-muted">
+                    A concept site by <a href={author.url} class="footer_link footer_inline" target="_blank" rel="noopener">{author.name}</a>,
+                    built to explore 3D, scroll and motion on the web. Field Theory is a fictional club.
+                  </p>
                 </div>
                 <div class="footer_col">
                   <p class="text-style-mono text-color-muted">Sports</p>
@@ -107,13 +110,15 @@ const links = [
                   <a href="#join" class="footer_link">Join</a>
                 </div>
                 <div class="footer_col">
-                  <p class="text-style-mono text-color-muted">Visit</p>
-                  {site.address.map((line) => <p>{line}</p>)}
-                  <a href={`mailto:${site.email}`} class="footer_link">{site.email}</a>
+                  <p class="text-style-mono text-color-muted">Credits</p>
+                  <p>Design &amp; development<br /><a href={author.url} class="footer_link" target="_blank" rel="noopener">{author.name} ↗</a></p>
+                  <p class="text-color-muted">{author.stack}</p>
+                  <a href={author.source} class="footer_link" target="_blank" rel="noopener">View source ↗</a>
                 </div>
               </div>
               <div class="footer_bottom text-style-mono text-color-muted">
-                <p>© {new Date().getFullYear()} {site.name}. Placeholder brand for a demo site.</p>
+                <p>© {new Date().getFullYear()} {author.name}. Portfolio concept, not a real club.</p>
+                <a href={author.url} class="footer_link" target="_blank" rel="noopener">jonel.dev ↗</a>
                 <a href="#top" class="footer_link">Back to top ↑</a>
               </div>
             </div>
@@ -270,6 +275,10 @@ const links = [
     transition: background-size 0.5s var(--ease-out);
   }
   .footer_link:hover {
+    background-size: 100% 1px;
+  }
+  .footer_inline {
+    color: var(--color-text);
     background-size: 100% 1px;
   }
   .footer_bottom {

@@ -32,7 +32,7 @@ import { sports } from '../data/sports';
         ))}
       </ul>
       <p class="hero_hint text-style-mono text-color-muted hero_reveal">
-        <span class="hero_hint-drag">Drag to spin ·</span> Scroll <span class="hero_hint-arrow" aria-hidden="true">↓</span>
+        <span class="hero_hint-drag">Click or drag the ball ·</span><span class="hero_hint-tap">Tap the ball ·</span> Scroll <span class="hero_hint-arrow" aria-hidden="true">↓</span>
       </p>
     </div>
   </div>
@@ -131,6 +131,9 @@ import { sports } from '../data/sports';
   .hero_hint {
     justify-self: end;
   }
+  .hero_hint-tap {
+    display: none;
+  }
   .hero_hint-arrow {
     display: inline-block;
     animation: hint 1.8s var(--ease-in-out) infinite;
@@ -154,6 +157,9 @@ import { sports } from '../data/sports';
     }
     .hero_hint-drag {
       display: none;
+    }
+    .hero_hint-tap {
+      display: inline;
     }
     /* Title moves up so the ball sits just below it instead of covering it */
     .hero_title-wrap {

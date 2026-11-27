@@ -289,6 +289,12 @@ html.lenis body {
   pointer-events: none;
 }
 
+/* Ball is clickable (hit-tested in main.ts since the canvas ignores pointer events) */
+.is-over-ball,
+.is-over-ball body {
+  cursor: pointer;
+}
+
 /* ===== Preloader ===== */
 .preloader {
   display: none;

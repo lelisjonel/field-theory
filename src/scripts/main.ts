@@ -137,6 +137,26 @@ function initBallInput() {
     })
   );
 
+  // Click / tap the ball to switch sport (ignored after a drag)
+  let downX = 0;
+  let downY = 0;
+  let overBall = false;
+  addEventListener('pointerdown', (e) => {
+    downX = e.clientX;
+    downY = e.clientY;
+  });
+  addEventListener('click', (e) => {
+    if ((e.target as Element).closest('a, button')) return;
+    if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
+    if (ball?.hit(e.clientX, e.clientY)) ball.next();
+  });
+  addEventListener('pointermove', (e) => {
+    const over = !!ball?.hit(e.clientX, e.clientY) && !(e.target as Element).closest('a, button');
+    if (over === overBall) return;
+    overBall = over;
+    root.classList.toggle('is-over-ball', over);
+  });
+
   // Drag to spin (mouse only, so touch scrolling is untouched)
   const hero = $('.section_hero');
   let dragging = false;
