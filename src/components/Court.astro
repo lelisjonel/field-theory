@@ -1,0 +1,80 @@
+---
+import type { SportId } from '../data/sports';
+
+interface Props {
+  sport: SportId;
+  class?: string;
+}
+
+const { sport, class: className } = Astro.props;
+
+type Shape = { tag: 'rect' | 'line' | 'circle' | 'path'; a: Record<string, string | number>; net?: boolean };
+
+// Simplified court markings, all on a 200 × 100 grid
+const courts: Record<SportId, Shape[]> = {
+  basketball: [
+    { tag: 'rect', a: { x: 2, y: 2, width: 196, height: 96 } },
+    { tag: 'line', a: { x1: 100, y1: 2, x2: 100, y2: 98 } },
+    { tag: 'circle', a: { cx: 100, cy: 50, r: 12 } },
+    { tag: 'rect', a: { x: 2, y: 34, width: 38, height: 32 } },
+    { tag: 'rect', a: { x: 160, y: 34, width: 38, height: 32 } },
+    { tag: 'circle', a: { cx: 40, cy: 50, r: 12 } },
+    { tag: 'circle', a: { cx: 160, cy: 50, r: 12 } },
+    { tag: 'path', a: { d: 'M2 8H30A46 46 0 0 1 30 92H2' } },
+    { tag: 'path', a: { d: 'M198 8H170A46 46 0 0 0 170 92H198' } },
+    { tag: 'circle', a: { cx: 9, cy: 50, r: 2.5 } },
+    { tag: 'circle', a: { cx: 191, cy: 50, r: 2.5 } },
+  ],
+  tennis: [
+    { tag: 'rect', a: { x: 10, y: 10, width: 180, height: 80 } },
+    { tag: 'line', a: { x1: 10, y1: 20, x2: 190, y2: 20 } },
+    { tag: 'line', a: { x1: 10, y1: 80, x2: 190, y2: 80 } },
+    { tag: 'line', a: { x1: 55, y1: 20, x2: 55, y2: 80 } },
+    { tag: 'line', a: { x1: 145, y1: 20, x2: 145, y2: 80 } },
+    { tag: 'line', a: { x1: 55, y1: 50, x2: 145, y2: 50 } },
+    { tag: 'line', a: { x1: 10, y1: 50, x2: 14, y2: 50 } },
+    { tag: 'line', a: { x1: 186, y1: 50, x2: 190, y2: 50 } },
+    { tag: 'line', a: { x1: 100, y1: 4, x2: 100, y2: 96 }, net: true },
+  ],
+  soccer: [
+    { tag: 'rect', a: { x: 4, y: 4, width: 192, height: 92 } },
+    { tag: 'line', a: { x1: 100, y1: 4, x2: 100, y2: 96 } },
+    { tag: 'circle', a: { cx: 100, cy: 50, r: 13 } },
+    { tag: 'rect', a: { x: 4, y: 27, width: 28, height: 46 } },
+    { tag: 'rect', a: { x: 168, y: 27, width: 28, height: 46 } },
+    { tag: 'rect', a: { x: 4, y: 40, width: 10, height: 20 } },
+    { tag: 'rect', a: { x: 186, y: 40, width: 10, height: 20 } },
+    { tag: 'path', a: { d: 'M32 44.6A10.5 10.5 0 0 1 32 55.4' } },
+    { tag: 'path', a: { d: 'M168 44.6A10.5 10.5 0 0 0 168 55.4' } },
+    { tag: 'circle', a: { cx: 100, cy: 50, r: 0.8 } },
+  ],
+  volleyball: [
+    { tag: 'rect', a: { x: 20, y: 10, width: 160, height: 80 } },
+    { tag: 'line', a: { x1: 73, y1: 10, x2: 73, y2: 90 } },
+    { tag: 'line', a: { x1: 127, y1: 10, x2: 127, y2: 90 } },
+    { tag: 'line', a: { x1: 100, y1: 4, x2: 100, y2: 96 }, net: true },
+  ],
+};
+---
+
+<svg class:list={['court', className]} viewBox="0 0 200 100" fill="none" stroke="currentColor" aria-hidden="true">
+  {courts[sport].map(({ tag: Tag, a, net }) => (
+    <Tag {...a} class:list={['court_line', { 'is-net': net }]} pathLength="1" />
+  ))}
+</svg>
+
+<style>
+  .court {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .court_line {
+    stroke-width: 0.6;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  .court_line.is-net {
+    stroke-width: 1.4;
+  }
+</style>

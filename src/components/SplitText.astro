@@ -1,0 +1,16 @@
+---
+// Splits text into masked words and characters for GSAP. Wrap it in an element with an aria-label.
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+const words = text.split(' ');
+---
+
+{words.map((word, i) => (
+  <>
+    <span class="split_word">{[...word].map((char) => <span class="split_char">{char}</span>)}</span>
+    {i < words.length - 1 && ' '}
+  </>
+))}

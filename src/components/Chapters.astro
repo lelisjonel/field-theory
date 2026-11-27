@@ -1,0 +1,194 @@
+---
+import Court from './Court.astro';
+import { sports } from '../data/sports';
+
+const decimals = (n: number) => (String(n).split('.')[1] ?? '').length;
+---
+
+<section class="section_sports" id="sports">
+  {sports.map((s, i) => {
+    const reverse = i % 2 === 1;
+    return (
+      <article
+        class:list={['sport_chapter', { 'is-reverse': reverse }]}
+        id={s.id}
+        data-ball={reverse ? '-0.5,0.04,0.95' : '0.5,0.04,0.95'}
+        data-ball-m="0,0.44,0.95"
+        data-sport={s.id}
+        data-tint={s.accent}
+        style={`--accent: ${s.accent}`}
+      >
+        <span class="sport_index heading-display layer-under" aria-hidden="true">{s.index}</span>
+        <div class="sport_floor layer-under" aria-hidden="true">
+          <div class="sport_court">
+            <Court sport={s.id} />
+          </div>
+        </div>
+
+        <div class="padding-global layer-content sport_wrap">
+          <div class="container-large">
+            <div class="sport_grid">
+              <div class="sport_content">
+                <p class="text-style-mono sport_reveal">
+                  <span class="sport_dot" aria-hidden="true"></span>
+                  {s.index} / 0{sports.length} — {s.kicker}
+                </p>
+                <h2 class="sport_title heading-display">
+                  <span class="sport_title-mask"><span class="sport_title-inner">{s.name}</span></span>
+                </h2>
+                <p class="sport_line text-size-large sport_reveal">{s.line}</p>
+                <dl class="sport_stats sport_reveal">
+                  {s.stats.map((st) => (
+                    <div class="sport_stat">
+                      <dt class="text-style-mono text-color-muted">{st.label}</dt>
+                      <dd class="sport_stat-value">
+                        <span data-count={st.value} data-decimals={decimals(st.value)}>{st.value}</span>{st.suffix}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <a href="#programs" class="button is-secondary sport_reveal">Play {s.name.toLowerCase()} →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    );
+  })}
+</section>
+
+<style>
+  .sport_chapter {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 100svh;
+    padding: 7rem 0 5rem;
+    overflow: clip;
+  }
+  .sport_wrap {
+    width: 100%;
+  }
+  .sport_index {
+    position: absolute;
+    top: 6%;
+    right: 3%;
+    font-size: clamp(9rem, 30vw, 32rem);
+    color: transparent;
+    -webkit-text-stroke: 1px var(--color-line);
+    pointer-events: none;
+  }
+  .is-reverse .sport_index {
+    right: auto;
+    left: 3%;
+  }
+
+  /* Court drawn flat, tilted back in 3D so the ball floats above it */
+  .sport_floor {
+    position: absolute;
+    bottom: 4svh;
+    left: calc(75% - min(27vw, 30rem));
+    width: min(54vw, 60rem);
+    perspective: 900px;
+    pointer-events: none;
+  }
+  .is-reverse .sport_floor {
+    left: calc(25% - min(27vw, 30rem));
+  }
+  .sport_court {
+    color: var(--accent);
+    opacity: 0.55;
+    transform: rotateX(60deg);
+    transform-origin: 50% 100%;
+  }
+
+  .sport_grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .sport_content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.75rem;
+    max-width: 36rem;
+  }
+  .is-reverse .sport_content {
+    grid-column: 2;
+    justify-self: end;
+  }
+  .sport_dot {
+    display: inline-block;
+    width: 0.55rem;
+    height: 0.55rem;
+    margin-right: 0.5rem;
+    border-radius: 50%;
+    background-color: var(--accent);
+  }
+  .sport_title {
+    font-size: clamp(2.75rem, 5.6vw, 7rem);
+    font-stretch: 112%;
+  }
+  .sport_title-mask {
+    display: block;
+    overflow: clip;
+    padding-bottom: 0.04em;
+  }
+  .sport_title-inner {
+    display: block;
+  }
+  .sport_line {
+    max-width: 28rem;
+  }
+  .sport_stats {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .sport_stat {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.35rem;
+  }
+  .sport_stat-value {
+    font-size: clamp(2rem, 3.2vw, 3rem);
+    font-weight: 700;
+    font-stretch: 110%;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 767px) {
+    .sport_chapter {
+      align-items: flex-end;
+      padding: 52svh 0 4rem;
+    }
+    .sport_grid {
+      grid-template-columns: 1fr;
+    }
+    .is-reverse .sport_content {
+      grid-column: 1;
+      justify-self: start;
+    }
+    .sport_index,
+    .is-reverse .sport_index {
+      top: 11svh;
+      left: auto;
+      right: 3%;
+      font-size: 44vw;
+    }
+    .sport_floor,
+    .is-reverse .sport_floor {
+      top: 22svh;
+      bottom: auto;
+      left: 5vw;
+      width: 90vw;
+    }
+    .sport_stats {
+      gap: 1.25rem;
+      width: 100%;
+    }
+  }
+</style>

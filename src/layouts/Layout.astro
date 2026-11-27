@@ -1,0 +1,306 @@
+---
+import '../styles/global.css';
+import { site, sports } from '../data/sports';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = `${site.name} — ${site.tagline}`, description = site.description } = Astro.props;
+const links = [
+  { href: '#sports', label: 'Sports' },
+  { href: '#moments', label: 'Moments' },
+  { href: '#programs', label: 'Programs' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var theme;
+        try {
+          theme = localStorage.getItem('ft-theme');
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        root.dataset.theme = theme;
+        // Start every visit at the hero so the intro and ball positions line up
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('js-motion');
+      })();
+    </script>
+  </head>
+  <body>
+    <canvas class="webgl" id="webgl" aria-hidden="true"></canvas>
+    <div class="cursor" aria-hidden="true"><span class="cursor_label"></span></div>
+
+    <div class="preloader" aria-hidden="true">
+      <div class="preloader_inner padding-global">
+        <p class="text-style-mono">Pumping the balls…</p>
+        <p class="preloader_count heading-display">000</p>
+      </div>
+    </div>
+
+    <div class="page-wrapper" id="top">
+      <header class="nav_component">
+        <div class="padding-global">
+          <div class="nav_wrapper">
+            <a href="#top" class="nav_logo" aria-label={`${site.name}, back to top`}>
+              Field<span class="nav_logo-slash">/</span>Theory
+            </a>
+            <nav class="nav_menu" aria-label="Main">
+              {links.map((l) => <a href={l.href} class="nav_link text-style-mono">{l.label}</a>)}
+            </nav>
+            <div class="nav_actions">
+              <button class="theme_toggle" type="button" data-theme-toggle aria-label="Switch color theme">
+                <span class="theme_toggle-track" aria-hidden="true"><span class="theme_toggle-thumb"></span></span>
+                <span class="theme_toggle-label text-style-mono" aria-hidden="true">
+                  <span class="is-dark">Dark</span><span class="is-light">Light</span>
+                </span>
+              </button>
+              <a href="#join" class="nav_cta text-style-mono">Join ↗</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-wrapper">
+        <slot />
+      </main>
+
+      <footer class="footer_component" data-ball="0,0,0" data-zone-start="top 85%">
+        <div class="padding-global layer-content">
+          <div class="container-large">
+            <div class="padding-section-medium">
+              <div class="footer_grid">
+                <div class="footer_brand">
+                  <p class="footer_logo heading-display">Field/Theory</p>
+                  <p class="text-color-muted">{site.description}</p>
+                </div>
+                <div class="footer_col">
+                  <p class="text-style-mono text-color-muted">Sports</p>
+                  {sports.map((s) => <a href={`#${s.id}`} class="footer_link">{s.name}</a>)}
+                </div>
+                <div class="footer_col">
+                  <p class="text-style-mono text-color-muted">Club</p>
+                  <a href="#moments" class="footer_link">Moments</a>
+                  <a href="#programs" class="footer_link">Programs</a>
+                  <a href="#join" class="footer_link">Join</a>
+                </div>
+                <div class="footer_col">
+                  <p class="text-style-mono text-color-muted">Visit</p>
+                  {site.address.map((line) => <p>{line}</p>)}
+                  <a href={`mailto:${site.email}`} class="footer_link">{site.email}</a>
+                </div>
+              </div>
+              <div class="footer_bottom text-style-mono text-color-muted">
+                <p>© {new Date().getFullYear()} {site.name}. Placeholder brand for a demo site.</p>
+                <a href="#top" class="footer_link">Back to top ↑</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>
+
+<style>
+  /* Nav uses difference blending so it stays readable over the ball and both themes */
+  .nav_component {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    color: #fff;
+    mix-blend-mode: difference;
+  }
+  .nav_wrapper {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    height: 5rem;
+  }
+  .nav_logo {
+    justify-self: start;
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: 1.125rem;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .nav_logo-slash {
+    display: inline-block;
+    margin: 0 0.1em;
+    font-weight: 400;
+  }
+  .nav_menu {
+    display: flex;
+    gap: 2.25rem;
+  }
+  .nav_link,
+  .nav_cta {
+    position: relative;
+    text-decoration: none;
+  }
+  .nav_link::after,
+  .nav_cta::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.3rem;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s var(--ease-out);
+  }
+  .nav_link:hover::after,
+  .nav_cta:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .nav_actions {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+  }
+  .theme_toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .theme_toggle-track {
+    position: relative;
+    width: 2.5rem;
+    height: 1.375rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+  }
+  .theme_toggle-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: calc(1.375rem - 6px);
+    height: calc(1.375rem - 6px);
+    border-radius: 50%;
+    background-color: currentColor;
+    transition: transform 0.5s var(--ease-out);
+  }
+  :global([data-theme='light']) .theme_toggle-thumb {
+    transform: translateX(1.125rem);
+  }
+  .theme_toggle-label {
+    display: inline-grid;
+    min-width: 2.75rem;
+    text-align: left;
+  }
+  .theme_toggle-label > span {
+    grid-area: 1 / 1;
+  }
+  .is-light,
+  :global([data-theme='light']) .is-dark {
+    visibility: hidden;
+  }
+  :global([data-theme='light']) .is-light {
+    visibility: visible;
+  }
+
+  .footer_component {
+    border-top: 1px solid var(--color-line);
+  }
+  .footer_grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 4rem;
+  }
+  .footer_brand {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 24rem;
+  }
+  .footer_logo {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+  }
+  .footer_col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .footer_col .text-style-mono {
+    margin-bottom: 0.5rem;
+  }
+  .footer_link {
+    width: fit-content;
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.5s var(--ease-out);
+  }
+  .footer_link:hover {
+    background-size: 100% 1px;
+  }
+  .footer_bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  @media (max-width: 991px) {
+    .nav_menu {
+      display: none;
+    }
+    .nav_wrapper {
+      grid-template-columns: 1fr auto;
+    }
+    .footer_grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .footer_brand {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 479px) {
+    .nav_actions {
+      gap: 1.25rem;
+    }
+    .theme_toggle-label {
+      display: none;
+    }
+  }
+</style>

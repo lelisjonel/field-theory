@@ -1,0 +1,42 @@
+---
+const text =
+  'We build places where people learn to move together. Courts, pitches and nets for every level, from first touch to final whistle.';
+const words = text.split(' ');
+---
+
+<section class="section_manifesto" data-ball="0.74,0.56,0.32" data-ball-m="0.62,0.64,0.34" data-sport="tennis">
+  <div class="padding-global layer-content">
+    <div class="container-large">
+      <div class="padding-section-large manifesto_component">
+        <p class="text-style-mono text-color-muted">(Manifesto)</p>
+        <p class="manifesto_text">
+          {words.map((w) => <span class="manifesto_word">{w} </span>)}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .manifesto_component {
+    display: grid;
+    grid-template-columns: 1fr 4fr;
+    gap: 2rem;
+  }
+  .manifesto_text {
+    font-size: clamp(2rem, 4.6vw, 4.75rem);
+    font-weight: 600;
+    font-stretch: 100%;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    text-indent: 12%;
+  }
+  @media (max-width: 767px) {
+    .manifesto_component {
+      grid-template-columns: 1fr;
+    }
+    .manifesto_text {
+      text-indent: 0;
+    }
+  }
+</style>

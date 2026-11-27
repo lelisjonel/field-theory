@@ -1,0 +1,56 @@
+---
+import { sports } from '../data/sports';
+---
+
+<section class="section_marquee layer-content" aria-hidden="true">
+  {[0, 1].map((row) => (
+    <div class="marquee_row">
+      <div class="marquee_track">
+        {[0, 1].map(() => (
+          <div class="marquee_group">
+            {sports.map((s, i) => (
+              <span class:list={['marquee_item heading-display', { 'text-style-outline': (i + row) % 2 === 1 }]}>
+                {s.name}
+                <span class="marquee_dot" style={`--accent: ${s.accent}`}></span>
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  ))}
+</section>
+
+<style>
+  .section_marquee {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 4rem 0;
+    overflow: hidden;
+  }
+  .marquee_row {
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee_track {
+    display: inline-flex;
+    will-change: transform;
+  }
+  .marquee_group {
+    display: flex;
+  }
+  .marquee_item {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.5vw;
+    padding-right: 2.5vw;
+    font-size: clamp(3.5rem, 10vw, 10rem);
+  }
+  .marquee_dot {
+    width: 0.32em;
+    height: 0.32em;
+    border-radius: 50%;
+    background-color: var(--accent);
+  }
+</style>

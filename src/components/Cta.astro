@@ -1,0 +1,78 @@
+---
+import SplitText from './SplitText.astro';
+---
+
+<section class="section_cta" id="join" data-ball="0,0.02,1.05" data-ball-m="0,0.06,1.25" data-sport="cycle">
+  <div class="cta_title-wrap layer-under">
+    <h2 class="cta_title heading-display" aria-label="Pick your field">
+      <span class="cta_line" aria-hidden="true"><SplitText text="Pick your" /></span>
+      <span class="cta_line is-right" aria-hidden="true"><SplitText text="field." /></span>
+    </h2>
+  </div>
+
+  <div class="cta_ui padding-global layer-content">
+    <p class="text-style-mono text-color-muted">(Join)</p>
+    <div class="cta_bottom">
+      <p class="cta_text text-size-large">First session is free. Bring shoes, we've got the rest.</p>
+      <div class="cta_actions">
+        <a href={`mailto:hello@example.com?subject=Free%20session`} class="button" data-magnetic>Book a free session</a>
+        <a href="#programs" class="button is-secondary" data-magnetic>See programs</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section_cta {
+    position: relative;
+    display: flex;
+    min-height: 100svh;
+    padding: 6rem 0 3rem;
+    overflow: clip;
+  }
+  .cta_title-wrap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+  }
+  .cta_title {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 0 var(--padding-global);
+    font-size: clamp(4rem, 14vw, 20rem);
+    white-space: nowrap;
+  }
+  .cta_line.is-right {
+    align-self: flex-end;
+  }
+  .cta_ui {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .cta_bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .cta_text {
+    max-width: 22rem;
+  }
+  .cta_actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  @media (max-width: 767px) {
+    .cta_title {
+      font-size: 17vw;
+    }
+  }
+</style>

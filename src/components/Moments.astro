@@ -1,0 +1,146 @@
+---
+import Court from './Court.astro';
+import { moments, sportById } from '../data/sports';
+---
+
+<section class="section_moments" id="moments" data-ball="0,0,0">
+  <div class="moments_pin layer-content">
+    <div class="padding-global">
+      <div class="moments_head">
+        <p class="text-style-mono text-color-muted">(Moments)</p>
+        <h2 class="heading-style-h2">Seconds that<br />last forever</h2>
+        <div class="moments_progress" aria-hidden="true"><span class="moments_bar"></span></div>
+      </div>
+    </div>
+
+    <div class="moments_viewport">
+      <div class="moments_track">
+        {moments.map((m, i) => {
+          const sport = sportById[m.sport];
+          return (
+            <article class:list={['moment_card', { 'is-filled': i % 2 === 0 }]} style={`--accent: ${sport.accent}`}>
+              <div class="moment_inner">
+                <div class="moment_top text-style-mono">
+                  <span>{sport.name}</span>
+                  <span>{m.meta}</span>
+                </div>
+                <div class="moment_court" aria-hidden="true"><Court sport={m.sport} /></div>
+                <p class="moment_number heading-display">{m.number}</p>
+                <h3 class="heading-style-h3">{m.title}</h3>
+                <p class="moment_text">{m.text}</p>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .moments_pin {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3rem;
+    min-height: 100svh;
+    padding: 6rem 0 3rem;
+    overflow: hidden;
+  }
+  .moments_head {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: end;
+    gap: 2rem;
+  }
+  .moments_progress {
+    height: 2px;
+    background-color: var(--color-line);
+  }
+  .moments_bar {
+    display: block;
+    height: 100%;
+    background-color: var(--color-text);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .moments_viewport {
+    perspective: 1400px;
+  }
+  /* Without motion the strip simply scrolls sideways */
+  :global(:root:not(.js-motion)) .moments_viewport {
+    overflow-x: auto;
+  }
+  .moments_track {
+    position: relative;
+    display: flex;
+    gap: 2rem;
+    width: max-content;
+    padding: 0 var(--padding-global);
+    transform-style: preserve-3d;
+  }
+  .moment_card {
+    flex-shrink: 0;
+    height: clamp(22rem, 60svh, 34rem);
+    aspect-ratio: 3 / 4;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .moment_inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    height: 100%;
+    padding: 1.5rem;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+  }
+  .moment_card.is-filled .moment_inner {
+    border-color: transparent;
+    background-color: var(--accent);
+    color: var(--color-on-accent);
+  }
+  .moment_top {
+    display: flex;
+    justify-content: space-between;
+  }
+  .moment_court {
+    position: absolute;
+    top: 22%;
+    left: -8%;
+    right: -8%;
+    color: var(--accent);
+    opacity: 0.7;
+    transform: rotate(-90deg) scale(1.5);
+  }
+  .moment_card.is-filled .moment_court {
+    color: var(--color-on-accent);
+    opacity: 0.22;
+  }
+  .moment_number {
+    position: relative;
+    margin-top: auto;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+  }
+  .moment_text {
+    position: relative;
+    max-width: 18rem;
+    opacity: 0.75;
+  }
+
+  @media (max-width: 767px) {
+    .moments_head {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .moments_track {
+      gap: 1rem;
+    }
+    .moment_card {
+      height: clamp(20rem, 56svh, 28rem);
+    }
+  }
+</style>
