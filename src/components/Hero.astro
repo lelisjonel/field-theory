@@ -3,7 +3,7 @@ import SplitText from './SplitText.astro';
 import { sports } from '../data/sports';
 ---
 
-<section class="section_hero" data-ball="0,-0.02,1.2" data-ball-m="0,0.04,1.4" data-sport="basketball" data-cursor="Drag">
+<section class="section_hero" data-ball="0,-0.02,1.2" data-ball-m="0,-0.1,1.1" data-sport="basketball" data-cursor="Drag">
   <div class="hero_title-wrap layer-under">
     <h1 class="hero_title heading-display" aria-label="Play in motion">
       <span class="hero_line" aria-hidden="true"><SplitText text="Play in" /></span>
@@ -155,6 +155,14 @@ import { sports } from '../data/sports';
     .hero_hint-drag {
       display: none;
     }
+    /* Title moves up so the ball sits just below it instead of covering it */
+    .hero_title-wrap {
+      align-items: flex-start;
+      padding-top: 17svh;
+    }
+    .hero_title {
+      font-size: 18vw;
+    }
   }
   @media (max-width: 767px) {
     .hero_top {
@@ -164,11 +172,10 @@ import { sports } from '../data/sports';
       display: none;
     }
     .hero_title-wrap {
-      align-items: flex-start;
-      padding-top: 22svh;
+      padding-top: 20svh;
     }
     .hero_title {
-      font-size: 19vw;
+      font-size: 17vw;
     }
   }
 </style>

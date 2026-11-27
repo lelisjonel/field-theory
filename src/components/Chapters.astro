@@ -13,7 +13,7 @@ const decimals = (n: number) => (String(n).split('.')[1] ?? '').length;
         class:list={['sport_chapter', { 'is-reverse': reverse }]}
         id={s.id}
         data-ball={reverse ? '-0.5,0.04,0.95' : '0.5,0.04,0.95'}
-        data-ball-m="0,0.44,0.95"
+        data-ball-m="0,0.48,0.9"
         data-sport={s.id}
         data-tint={s.accent}
         style={`--accent: ${s.accent}`}
@@ -160,35 +160,48 @@ const decimals = (n: number) => (String(n).split('.')[1] ?? '').length;
     font-variant-numeric: tabular-nums;
   }
 
-  @media (max-width: 767px) {
+  /* Tablet + phone: ball floats over the court at the top, copy stacks below */
+  @media (max-width: 991px) {
     .sport_chapter {
       align-items: flex-end;
-      padding: 52svh 0 4rem;
+      padding: 50svh 0 4rem;
     }
     .sport_grid {
       grid-template-columns: 1fr;
     }
+    .sport_content,
     .is-reverse .sport_content {
       grid-column: 1;
       justify-self: start;
+      max-width: 40rem;
+      gap: 1.5rem;
+    }
+    .sport_title {
+      font-size: 10vw;
     }
     .sport_index,
     .is-reverse .sport_index {
-      top: 11svh;
+      top: 9svh;
       left: auto;
       right: 3%;
-      font-size: 44vw;
+      font-size: 40vw;
     }
     .sport_floor,
     .is-reverse .sport_floor {
-      top: 22svh;
+      top: 20svh;
       bottom: auto;
-      left: 5vw;
-      width: 90vw;
+      left: 8vw;
+      width: 84vw;
     }
     .sport_stats {
+      grid-template-columns: repeat(3, 1fr);
       gap: 1.25rem;
       width: 100%;
+    }
+  }
+  @media (max-width: 479px) {
+    .sport_stat-value {
+      font-size: 1.625rem;
     }
   }
 </style>

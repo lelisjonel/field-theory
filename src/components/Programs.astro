@@ -32,6 +32,10 @@ import { programs, sportById } from '../data/sports';
 </section>
 
 <style>
+  /* Cards unfold in 3D; keep the perspective growth from causing sideways scroll */
+  .section_programs {
+    overflow-x: clip;
+  }
   .programs_head {
     display: grid;
     grid-template-columns: 1fr 3fr;
@@ -96,24 +100,31 @@ import { programs, sportById } from '../data/sports';
       grid-template-columns: 1fr;
       gap: 1rem;
     }
+    /* Index + arrow share the top row so long names get the full card width */
     .program_inner {
-      grid-template-columns: 1fr auto;
+      grid-template-columns: minmax(0, 1fr) auto;
       gap: 1rem 1.5rem;
       padding: 1.75rem 1.5rem;
     }
     .program_index {
-      grid-column: 1 / -1;
-    }
-    .program_name {
       grid-column: 1;
+      grid-row: 1;
     }
     .program_arrow {
       grid-column: 2;
-      grid-row: 2;
+      grid-row: 1;
+      width: 2.5rem;
+      height: 2.5rem;
     }
+    .program_name,
     .program_text,
     .program_meta {
       grid-column: 1 / -1;
+    }
+    .program_name {
+      font-size: min(10vw, 4.5rem);
+      font-stretch: 100%;
+      overflow-wrap: anywhere;
     }
   }
 </style>

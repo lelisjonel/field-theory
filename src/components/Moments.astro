@@ -131,11 +131,16 @@ import { moments, sportById } from '../data/sports';
     opacity: 0.75;
   }
 
-  @media (max-width: 767px) {
+  @media (max-width: 991px) {
+    .moments_pin {
+      gap: 2rem;
+    }
     .moments_head {
       grid-template-columns: 1fr;
       gap: 1rem;
     }
+  }
+  @media (max-width: 767px) {
     .moments_track {
       gap: 1rem;
     }

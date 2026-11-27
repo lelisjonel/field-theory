@@ -2,7 +2,7 @@
 import SplitText from './SplitText.astro';
 ---
 
-<section class="section_cta" id="join" data-ball="0,0.02,1.05" data-ball-m="0,0.06,1.25" data-sport="cycle">
+<section class="section_cta" id="join" data-ball="0,0.02,1.05" data-ball-m="0,0.02,1.05" data-sport="cycle">
   <div class="cta_title-wrap layer-under">
     <h2 class="cta_title heading-display" aria-label="Pick your field">
       <span class="cta_line" aria-hidden="true"><SplitText text="Pick your" /></span>
@@ -70,9 +70,14 @@ import SplitText from './SplitText.astro';
     flex-wrap: wrap;
     gap: 0.75rem;
   }
-  @media (max-width: 767px) {
+  @media (max-width: 991px) {
     .cta_title {
-      font-size: 17vw;
+      font-size: 14vw;
+    }
+  }
+  @media (max-width: 479px) {
+    .cta_title {
+      font-size: 13vw;
     }
   }
 </style>

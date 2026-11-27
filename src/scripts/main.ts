@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
-const mobile = matchMedia('(max-width: 767px)');
+const mobile = matchMedia('(max-width: 991px)'); // tablet + phone share the stacked layout
 
 const $ = <T extends Element = HTMLElement>(sel: string, scope: ParentNode = document) => scope.querySelector<T>(sel);
 const $$ = <T extends Element = HTMLElement>(sel: string, scope: ParentNode = document) =>
